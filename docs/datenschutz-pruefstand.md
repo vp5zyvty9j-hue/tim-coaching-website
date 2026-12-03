@@ -4,7 +4,7 @@ Keine anwaltliche Rechtsberatung, keine Konformitätsbescheinigung. Geprüft: We
 
 ## Bestätigte Betreiberangaben
 
-Vom Inhaber am 26.09.2026 mitgeteilt: Tim Schneider, Einzelunternehmen (Geschäftsbezeichnung der Website: TIM COACHING), Seestrasse 50, 8617 Mönchaltorf, Schweiz. Kontakt: timliam.schneider@gmail.com; privates Gmail-Konto. Domain: timschneider.ch. Zielmarkt weltweit, hauptsächlich Schweiz, Deutschland und Österreich. Die Angaben wurden in Impressum und Datenschutzerklärung übernommen; DNS, TLS und aktuelle Veröffentlichung auf dieser Domain wurden nicht unabhängig geprüft.
+Vom Inhaber am 26.09.2026 mitgeteilt: Tim Schneider, Einzelunternehmen (Geschäftsbezeichnung der Website: TIM COACHING), Seestrasse 50, 8617 Mönchaltorf, Schweiz. Kontakt: tim@timschneider.ch; privates Gmail-Konto. Domain: timschneider.ch. Zielmarkt weltweit, hauptsächlich Schweiz, Deutschland und Österreich. Die Angaben wurden in Impressum und Datenschutzerklärung übernommen; DNS, TLS und aktuelle Veröffentlichung auf dieser Domain wurden nicht unabhängig geprüft.
 
 ## Umgesetzt
 

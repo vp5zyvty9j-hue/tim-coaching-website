@@ -20,7 +20,7 @@ test('existing account URLs retain their separate-app destinations', async () =>
   }
 });
 test('removed legacy APIs do not accept forged identity headers', async () => {
-  const response = await worker.fetch(new Request('https://timschneider.ch/api/athletes', { headers: { 'oai-authenticated-user-email': 'timliam.schneider@gmail.com' } }), env);
+  const response = await worker.fetch(new Request('https://timschneider.ch/api/athletes', { headers: { 'oai-authenticated-user-email': 'owner@example.invalid' } }), env);
   assert.equal(response.status, 404);
 });
 test('unknown pages return 404 and unsupported methods return 405', async () => {
