@@ -6,7 +6,7 @@ import sharp from 'sharp';
 import { securityHeaders } from '../worker/security-headers.mjs';
 
 const read = name => readFile(new URL('../' + name, import.meta.url), 'utf8');
-const names = ['index.html', 'erfolge.html', 'trainingsplaene.html'];
+const names = ['index.html', 'erfolge.html', 'trainingsplaene.html', 'pace-rechner.html'];
 const pages = Object.fromEntries(await Promise.all(names.map(async name => [name, await read('public/' + name)])));
 const schemas = html => [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].flatMap(m => {
   const schema = JSON.parse(m[1]);
@@ -33,7 +33,7 @@ test('indexable pages expose consistent titles, canonicals, dates and CSP-author
       assert.ok(securityHeaders['Content-Security-Policy'].includes("'sha256-" + createHash('sha256').update(json).digest('base64') + "'"));
     }
   }
-  assert.equal((sitemap.match(/<loc>/g) || []).length, 3);
+  assert.equal((sitemap.match(/<loc>/g) || []).length, names.length);
   assert.doesNotMatch(sitemap, /impressum|datenschutz|agb|widerruf|internal-analytics/);
 });
 

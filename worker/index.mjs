@@ -12,7 +12,7 @@ const redirects = new Map([
   ['/coach', APP + '/verwaltung'],
   ['/training', APP],
 ]);
-const pages = new Set(['/datenschutz', '/impressum', '/erfolge', '/agb', '/widerruf', '/trainingsplaene']);
+const pages = new Set(['/datenschutz', '/impressum', '/erfolge', '/agb', '/widerruf', '/trainingsplaene', '/pace-rechner']);
 
 function secure(response, request) {
   const headers = new Headers(response.headers);

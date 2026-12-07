@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pace-Rechner fürs Laufen: Tempo, Zeit &amp; Distanz | TIM COACHING</title>
+  <meta name="description" content="Berechne Laufpace in min/km, Zielzeit, km/h und Zwischenzeiten für 5 km, 10 km, Halbmarathon, Marathon oder deine Strecke. Kostenlos und ohne Anmeldung.">
+  <link rel="canonical" href="https://timschneider.ch/pace-rechner.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="de_CH">
+  <meta property="og:site_name" content="Tim Schneider Coaching">
+  <meta property="og:title" content="Pace-Rechner fürs Laufen: Tempo, Zeit &amp; Distanz | TIM COACHING">
+  <meta property="og:description" content="Berechne Laufpace in min/km, Zielzeit, km/h und Zwischenzeiten für 5 km, 10 km, Halbmarathon, Marathon oder deine Strecke. Kostenlos und ohne Anmeldung.">
+  <meta property="og:url" content="https://timschneider.ch/pace-rechner.html">
+  <meta property="og:image" content="https://timschneider.ch/icon-512.png">
+  <meta property="og:image:width" content="512">
+  <meta property="og:image:height" content="512">
+  <meta property="og:image:alt" content="Tim Schneider Coaching – Logo">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="https://timschneider.ch/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="96x96" href="https://timschneider.ch/favicon-96.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="/pace-rechner.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://timschneider.ch/pace-rechner.html#webpage",
+      "name": "Pace-Rechner fürs Laufen: Tempo, Zeit & Distanz | TIM COACHING",
+      "url": "https://timschneider.ch/pace-rechner.html",
+      "description": "Berechne Laufpace in min/km, Zielzeit, km/h und Zwischenzeiten für 5 km, 10 km, Halbmarathon, Marathon oder deine Strecke. Kostenlos und ohne Anmeldung.",
+      "inLanguage": "de-CH",
+      "dateModified": "2026-12-07",
+      "breadcrumb": {
+        "@id": "https://timschneider.ch/pace-rechner.html#breadcrumb"
+      },
+      "mainEntity": {
+        "@id": "https://timschneider.ch/pace-rechner.html#calculator"
+      },
+      "isPartOf": {
+        "@id": "https://timschneider.ch/#website"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://timschneider.ch/pace-rechner.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Startseite",
+          "item": "https://timschneider.ch/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Pace-Rechner",
+          "item": "https://timschneider.ch/pace-rechner.html"
+        }
+      ]
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "https://timschneider.ch/pace-rechner.html#calculator",
+      "name": "TIM COACHING Pace-Rechner",
+      "url": "https://timschneider.ch/pace-rechner.html",
+      "applicationCategory": "SportsApplication",
+      "operatingSystem": "Webbrowser",
+      "browserRequirements": "JavaScript",
+      "isAccessibleForFree": true,
+      "inLanguage": "de-CH",
+      "description": "Berechne Laufpace in min/km, Zielzeit, km/h und Zwischenzeiten für 5 km, 10 km, Halbmarathon, Marathon oder deine Strecke. Kostenlos und ohne Anmeldung."
+    }
+  ]
+}
+  </script>
+  <script type="module" src="/pace-rechner.mjs"></script>
+  <script type="module" src="/analytics.mjs"></script>
+</head>
+<body>
+<div id="tim-laufrechner" lang="de-CH">
+  <header class="tc-hero">
+    <img class="tc-photo" src="/assets/hero-diagonal/laufen-480.webp" alt="" width="480" height="946" fetchpriority="high">
+    <div class="tc-frame">
+      <div class="tc-top">
+        <a href="/" class="tc-brand" aria-label="TIM COACHING Website"><img src="/assets/tim-schneider-logo.png" width="112" height="112" alt="TIM COACHING"></a>
+        <nav class="tc-breadcrumb" aria-label="Brotkrumennavigation"><a href="/">Startseite</a><span aria-hidden="true">/</span><span aria-current="page">Pace-Rechner</span></nav>
+      </div>
+      <div class="tc-intro">
+        <h1>Pace-Rechner.<br><em>Dein Tempo.</em></h1>
+        <p>Berechne deine Laufpace in min/km, die Zielzeit und deine Zwischenzeiten pro Kilometer. Kostenlos und ohne Anmeldung.</p>
+      </div>
+    </div>
+  </header>
+  <main class="tc-frame tc-main" id="rechner">
+    <noscript><p>Für die interaktive Berechnung ist JavaScript erforderlich. Die Formeln und Beispiele findest du weiter unten.</p></noscript>
+    <nav class="tc-tabs" role="tablist" aria-label="Lauftrainingsrechner">
+      <button type="button" role="tab" id="tc-tab-pace" aria-controls="tc-pace" aria-selected="true" data-tab="pace">Pace-Rechner</button>
+      <button type="button" role="tab" id="tc-tab-training" aria-controls="tc-training" aria-selected="false" data-tab="training" tabindex="-1">Trainingspace</button>
+      <button type="button" role="tab" id="tc-tab-interval" aria-controls="tc-interval" aria-selected="false" data-tab="interval" tabindex="-1">Intervalle</button>
+      <button type="button" role="tab" id="tc-tab-prediction" aria-controls="tc-prediction" aria-selected="false" data-tab="prediction" tabindex="-1">Prognose</button>
+    </nav>
+    <section class="tc-tool" id="tc-pace" role="tabpanel" aria-labelledby="tc-tab-pace">
+      <div class="tc-columns">
+        <div class="tc-input">
+          <h2>Pace berechnen</h2>
+          <p>Wähle, welche Grösse du berechnen möchtest.</p>
+          <form id="tc-pace-form" novalidate>
+            <fieldset class="tc-mode"><legend>Berechnen</legend>
+              <label><input type="radio" name="mode" value="pace" checked><span>Pace</span></label>
+              <label><input type="radio" name="mode" value="time"><span>Zielzeit</span></label>
+              <label><input type="radio" name="mode" value="distance"><span>Distanz</span></label>
+            </fieldset>
+            <div class="tc-fields">
+              <label id="tc-distance-label">Strecke<select name="distance" data-distances data-custom><option value="10">10 km</option></select></label>
+              <label id="tc-custom-label" hidden>Individuelle Strecke (km)<input name="customDistance" inputmode="decimal" placeholder="z. B. 50"></label>
+              <label id="tc-time-label">Zielzeit<input name="time" value="50:00" inputmode="text" autocomplete="off" spellcheck="false" aria-describedby="tc-time-format"><small id="tc-time-format">min:ss oder h:mm:ss</small></label>
+              <label id="tc-pace-label" hidden>Zielpace (min/km)<input name="pace" value="5:00" inputmode="text" autocomplete="off" spellcheck="false"></label>
+            </div>
+            <p class="tc-error" role="alert" hidden></p>
+            <div class="tc-actions"><button class="tc-primary" type="submit">Berechnen <span aria-hidden="true">↗</span></button><button class="tc-text" type="button" id="tc-example">Beispiel laden</button></div>
+          </form>
+        </div>
+        <div class="tc-output">
+          <div class="tc-result" id="tc-pace-result" aria-live="polite"></div>
+          <div class="tc-rec" id="tc-rec" hidden>
+            <details id="tc-profile" class="tc-profile">
+              <summary>Meine Ausgangslage für die Planwahl</summary>
+              <form id="tc-profile-form" novalidate>
+                <p>Mit einer aktuellen Bestzeit, deinem Trainingsstand und der Zeit bis zum Lauf kann der Rechner das Ziel besser einordnen.</p>
+                <div class="tc-fields">
+                  <label>Distanz der Bestzeit<select name="distance" data-distances></select></label>
+                  <label>Aktuelle Bestzeit<input name="time" autocomplete="off" placeholder="z. B. 52:00" aria-describedby="tc-optional"><small id="tc-optional">Leer lassen, falls keine vorhanden</small></label>
+                  <label>Verfügbare Wochen<input name="weeks" inputmode="numeric" placeholder="z. B. 20"></label>
+                  <label>Mögliche Lauftage pro Woche<input name="days" inputmode="numeric" placeholder="z. B. 4"></label>
+                  <label>Aktueller Umfang (km/Woche)<input name="weekly" inputmode="decimal" placeholder="z. B. 25"></label>
+                  <label>Längster lockerer Lauf (km)<input name="easy" inputmode="decimal" placeholder="z. B. 10"></label>
+                  <label class="tc-wide">Lauferfahrung<select name="level"><option value="">Bitte wählen</option><option value="0">Einstieg oder unregelmässig</option><option value="1">Seit mehreren Monaten regelmässig</option><option value="2">Strukturiert, mit Tempo, Intervallen und Schwelle</option><option value="3">Mehrjährig strukturiert, mit Tempo und langen Läufen</option></select></label>
+                  <label class="tc-wide" id="tc-extra-label" hidden>Erfahrung für die Zieldistanz<select name="endurance"></select></label>
+                </div>
+                <p class="tc-error" role="alert" hidden></p>
+                <button class="tc-primary" type="submit">Planempfehlung prüfen ↗</button>
+              </form>
+            </details>
+            <div class="tc-recommendation" id="tc-recommendation" aria-live="polite"></div>
+          </div>
+          <details class="tc-splits" id="tc-splits" hidden><summary>Kilometer-Zwischenzeiten</summary><div id="tc-split-table"></div></details>
+        </div>
+      </div>
+    </section>
+    <section class="tc-tool" id="tc-training" role="tabpanel" aria-labelledby="tc-tab-training" hidden>
+      <div class="tc-columns">
+        <div class="tc-input">
+          <h2>Trainingspace berechnen</h2>
+          <p>Nimm einen aktuellen Wettkampf oder einen vergleichbaren, hart gelaufenen Test.</p>
+          <form id="tc-training-form" novalidate>
+            <div class="tc-fields">
+              <label>Absolvierte Distanz<select name="distance" data-distances data-no-ultra></select></label>
+              <label>Aktuelle Bestzeit<input name="time" value="50:00" autocomplete="off" spellcheck="false"><small>min:ss oder h:mm:ss</small></label>
+            </div>
+            <p class="tc-error" role="alert" hidden></p>
+            <button class="tc-primary" type="submit">Pace-Bereiche berechnen ↗</button>
+          </form>
+        </div>
+        <div class="tc-output"><div class="tc-result" id="tc-training-result" aria-live="polite"></div><button class="tc-text tc-use" data-use="training" type="button" hidden>Bestzeit für die Planwahl übernehmen ↗</button></div>
+      </div>
+    </section>
+    <section class="tc-tool" id="tc-interval" role="tabpanel" aria-labelledby="tc-tab-interval" hidden>
+      <div class="tc-columns">
+        <div class="tc-input">
+          <h2>Intervalle berechnen</h2>
+          <p>Rechne deine Zielpace in Abschnittszeiten und Laufbandgeschwindigkeit um.</p>
+          <form id="tc-interval-form" novalidate>
+            <div class="tc-fields">
+              <label>Zielpace (min/km)<input name="pace" value="5:00" autocomplete="off" spellcheck="false"></label>
+              <label>Intervalllänge<select name="length"><option value="200">200 m</option><option value="400" selected>400 m</option><option value="600">600 m</option><option value="800">800 m</option><option value="1000">1’000 m</option><option value="1200">1’200 m</option><option value="1600">1’600 m</option></select></label>
+            </div>
+            <p class="tc-error" role="alert" hidden></p>
+            <button class="tc-primary" type="submit">Intervallzeiten berechnen ↗</button>
+          </form>
+        </div>
+        <div class="tc-output"><div class="tc-result" id="tc-interval-result" aria-live="polite"></div></div>
+      </div>
+    </section>
+    <section class="tc-tool" id="tc-prediction" role="tabpanel" aria-labelledby="tc-tab-prediction" hidden>
+      <div class="tc-columns">
+        <div class="tc-input">
+          <h2>Wettkampfzeit schätzen</h2>
+          <p>Vergleiche deine aktuelle Bestzeit mit möglichen Zeiten auf anderen Distanzen.</p>
+          <form id="tc-prediction-form" novalidate>
+            <div class="tc-fields">
+              <label>Absolvierte Distanz<select name="distance" data-distances></select></label>
+              <label>Aktuelle Bestzeit<input name="time" value="50:00" autocomplete="off" spellcheck="false"><small>min:ss oder h:mm:ss</small></label>
+            </div>
+            <p class="tc-error" role="alert" hidden></p>
+            <button class="tc-primary" type="submit">Wettkampfprognose berechnen ↗</button>
+          </form>
+        </div>
+        <div class="tc-output"><div class="tc-result" id="tc-prediction-result" aria-live="polite"></div><button class="tc-text tc-use" data-use="prediction" type="button" hidden>Bestzeit für die Planwahl übernehmen ↗</button></div>
+      </div>
+    </section>
+    <section class="tc-guide" aria-labelledby="tc-method">
+      <h2 id="tc-method">Pace berechnen, Training planen</h2>
+      <details><summary>Wie berechne ich Pace, Zielzeit und Zwischenzeiten?</summary><p>Teile die Zeit in Sekunden durch die Distanz in Kilometern. Bei 50:00 über 10 km sind das 300 Sekunden pro Kilometer, also 5:00 min/km. Die Geschwindigkeit ist 3’600 geteilt durch die Pace in Sekunden. Kilometerzeiten entstehen aus der ungerundeten Pace, inklusive des letzten Teilkilometers. Halbmarathon und Marathon rechnen mit 21.0975 und 42.195 km.</p></details>
+      <details><summary>Was bedeutet eine Intervallzeit von 2:00 auf 400 m?</summary><p>Bei 5:00 min/km dauern 400 m genau zwei Minuten. Auf dem Laufband entspricht das 12 km/h. Die Tabelle gibt die reine Laufzeit je Wiederholung an. Die Länge deiner Erholungspausen hängt von der Einheit ab.</p></details>
+      <details><summary>Woher kommen die Trainingspace-Bereiche?</summary><p>Ein Potenzmodell nach Riegel schätzt aus deiner Bestzeit das Tempo für unterschiedliche Belastungsdauern. Schwelle orientiert sich am Tempo für rund 45–60 Minuten, VO₂max am Tempo für 10–14 Minuten und aerobe Intervalle am Tempo für 12–20 Minuten. Diese Dauern sind Modellreferenzen für das Tempo, keine Vorgabe für die Länge einer Wiederholung.</p><p>Die Vorschau setzt Regeneration bei 67–76 %, Easy bei 76–86 % und Longrun bei 74–84 % des geschätzten Stundentempos an. Das sind Orientierungsbereiche des Rechners. Die Trainingskategorien orientieren sich an Jack Daniels. Die Anzeige ist auf fünf Sekunden pro Kilometer gerundet. Passe das Tempo bei Hügeln, Hitze oder Müdigkeit an dein Belastungsgefühl an.</p><p><a href="https://vdoto2.com/learn-more/training-definitions" target="_blank" rel="noopener noreferrer">Trainingsintensitäten nach Jack Daniels ↗</a></p></details>
+      <details><summary>Wie verlässlich ist die Wettkampfprognose?</summary><p>Das Modell rechnet Zeit₂ = Zeit₁ × (Distanz₂ ÷ Distanz₁)<sup>k</sup>. Bis Halbmarathon variiert k zwischen 1.06 und 1.08. Für Marathon ab einer 10-km-Referenz verwendet der Rechner vorsichtigere Modellwerte von 1.08–1.13. Die Spanne zeigt die Wirkung dieser Modellannahmen. Streckenprofil, aktueller Umfang, Aufbau und Verpflegung können das Ergebnis stärker verschieben. Auf 100 km und von 100 km auf kürzere Distanzen wird keine Zielzeit hochgerechnet.</p><p><a href="https://pubmed.ncbi.nlm.nih.gov/7235349/" target="_blank" rel="noopener noreferrer">Riegel, 1981 ↗</a> · <a href="https://link.springer.com/article/10.1186/s13102-016-0052-y" target="_blank" rel="noopener noreferrer">Vickers &amp; Vertosick, 2016 ↗</a></p></details>
+      <details><summary>Wie wird ein Trainingsplan ausgewählt?</summary><p>Der Rechner prüft Zieldistanz, Zielzeit, Bestzeit, Laufbasis, Wochenumfang und Zeit bis zum Lauf. Die Grenzen für Zeitsprünge und Wochenumfang sind bewusst vorsichtige Regeln des Rechners. Bei fehlender Eignung führt die Empfehlung zum 1:1 Coaching. Die Voraussetzungen und Preise stammen aus dem TIM COACHING Katalog. Kaufoptionen zeigt die App nach der Anmeldung.</p></details>
+    </section>
+    <section class="tc-reference" aria-labelledby="tc-reference-heading">
+      <h2 id="tc-reference-heading">Welche Zielzeit ergibt 5:00 min/km?</h2>
+      <p>Bei gleichmässiger Pace entsprechen 5:00 min/km einer Geschwindigkeit von 12 km/h.</p>
+      <table class="tc-table">
+        <thead><tr><th scope="col">Distanz</th><th scope="col">Zielzeit bei 5:00 min/km</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">5 km</th><td>25:00</td></tr>
+          <tr><th scope="row">10 km</th><td>50:00</td></tr>
+          <tr><th scope="row">Halbmarathon (21.0975 km)</th><td>1:45:29</td></tr>
+          <tr><th scope="row">Marathon (42.195 km)</th><td>3:30:59</td></tr>
+        </tbody>
+      </table>
+    </section>
+    <div class="tc-topic-links" aria-label="Weiterführende Angebote">
+      <a href="/trainingsplaene.html">Alle Lauftrainingspläne ↗</a>
+      <a href="/#coaching">Individuelles 1:1 Coaching ↗</a>
+      <a href="/datenschutz.html">Datenschutz</a>
+      <a href="/impressum.html">Impressum</a>
+    </div>
+  </main>
+</div>
+</body>
+</html>

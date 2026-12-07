@@ -4,7 +4,7 @@ export {CATALOG};
 export const canonicalPlan=id=>CATALOG[id]?id:(PLAN_ALIASES[id]||'');
 export const PUBLIC_EVENTS=new Set(['page_view','coaching_view','first_call_click','training_plan_view','training_plans_view','plan_select','app_click']);
 export const SERVER_EVENTS=new Set(['first_call_submit','checkout_start','purchase_success']);
-export const PATHS=new Set(['/','/erfolge.html','/trainingsplaene.html','/datenschutz.html','/impressum.html','/agb.html','/widerruf.html','/weitere-angebote','/masterplan-kauf']);
+export const PATHS=new Set(['/','/erfolge.html','/trainingsplaene.html','/pace-rechner.html','/datenschutz.html','/impressum.html','/agb.html','/widerruf.html','/weitere-angebote','/masterplan-kauf']);
 export const SOURCES=new Set(['direct','google_organic','instagram','tiktok','meta_ads','tiktok_ads','ai_referral','email','other','unknown']);
 export const LOCATIONS=new Set(['hero','navigation','coaching','contact','plans','footer','other']);
 // Campaigns are merchant-owned labels; accept only the configured vocabulary.
