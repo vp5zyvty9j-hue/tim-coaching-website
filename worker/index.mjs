@@ -75,8 +75,7 @@ export default {
     const asset = await env.ASSETS.fetch(new Request(url, request));
     if (asset.status !== 404) {
       if(asset.status===200&&request.method==='GET'&&marketingEnabled(env)&&['/','/trainingsplaene.html'].includes(path)&&asset.headers.get('Content-Type')?.includes('text/html')){
-        const response=new HTMLRewriter().on('head',{element(e){e.append('<script type="module" src="/marketing.mjs"></script>',{html:true})}}).transform(asset);
-        const result=secure(response,request);result.headers.set('Cache-Control','no-store');return result;
+        const result=secure(asset,request);result.headers.set('Cache-Control','no-store');return result;
       }
       return secure(asset, request);
     }

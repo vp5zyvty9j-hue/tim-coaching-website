@@ -77,7 +77,7 @@
 }
   </script>
   <script type="module" src="/pace-rechner.mjs"></script>
-  <script type="module" src="/analytics.mjs"></script>
+  <link rel="stylesheet" href="/analytics-consent.css"><script type="module" src="/analytics.mjs"></script>
 </head>
 <body>
 <div id="tim-laufrechner" lang="de-CH">
@@ -222,12 +222,13 @@
         </tbody>
       </table>
     </section>
-    <div class="tc-topic-links" aria-label="Weiterführende Angebote">
+    <footer class="tc-topic-links" aria-label="Weiterführende Angebote">
       <a href="/trainingsplaene.html">Alle Lauftrainingspläne ↗</a>
       <a href="/#coaching">Individuelles 1:1 Coaching ↗</a>
       <a href="/datenschutz.html">Datenschutz</a>
       <a href="/impressum.html">Impressum</a>
-    </div>
+      <button type="button" class="privacy-settings-trigger" data-privacy-settings aria-haspopup="dialog" aria-controls="privacy-settings">Datenschutzeinstellungen</button>
+    </footer>
   </main>
 </div>
 </body>

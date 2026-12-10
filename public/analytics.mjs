@@ -1,4 +1,7 @@
 import {CATALOG} from './analytics-catalog.mjs';
+import {mountPrivacySettings} from './analytics-consent.mjs';
+import {marketingSettings} from './marketing.mjs';
+import {deniedByBrowser} from './marketing-contract.mjs';
 // No visitor identifiers or browser storage. Consent preference is managed server-side.
 // No form values, raw URL/query, referrer or UA leave this module.
 const CAMPAIGNS=new Set(['profile','laufplaene','coaching','hybrid','retargeting','newsletter','test_preview']);
@@ -31,10 +34,39 @@ function activate(){
  marketingURL(a);
  },{capture:true});
 }
-async function start(){
- if(navigator.doNotTrack==='1'||navigator.globalPrivacyControl||new URL(location.href).searchParams.get('analytics')==='off')return;
- try{const r=await fetch('/api/analytics/config',{credentials:'same-origin',referrerPolicy:'no-referrer'});if(!r.ok)return;const config=await r.json();if(!config.available)return;
- const {privacyChoice}=await import('./analytics-consent.mjs');privacyChoice(config,activate,()=>{enabled=false});if(config.enabled)activate();
- }catch{/* Analytics must not affect the website. */}
-}
-start();
+const analyticsOptOut = new URL(location.href).searchParams.get('analytics') === 'off';
+const analyticsSettings = {
+ async read() {
+  if (analyticsOptOut || deniedByBrowser()) {
+   enabled = false;
+   return {available:false,allowed:false,note:analyticsOptOut ? 'Für diesen Aufruf ausgeschaltet.' : 'Durch deine Browser-Datenschutzeinstellung ausgeschaltet.'};
+  }
+  try {
+   const response = await fetch('/api/analytics/config',{cache:'no-store',credentials:'same-origin',referrerPolicy:'no-referrer'});
+   if (!response.ok) throw new Error('analytics_config');
+   const config = await response.json();
+   const available = config.available === true && !deniedByBrowser();
+   const allowed = available && config.enabled === true;
+   if (allowed) activate(); else enabled = false;
+   const needsChoice = available && config.consent_required && config.choice === 'none';
+   return {available,allowed,needsChoice,prompt:needsChoice};
+  } catch (error) {
+   enabled = false;
+   throw error;
+  }
+ },
+ async save(choice) {
+  if (choice === 'allow' && deniedByBrowser()) throw new Error('analytics_browser_denied');
+  const response = await fetch('/api/analytics/consent',{
+   method:'POST',credentials:'same-origin',
+   headers:{'Content-Type':'application/json'},body:JSON.stringify({choice}),
+  });
+  if (!response.ok) throw new Error('analytics_consent');
+  const allowed = choice === 'allow' && !deniedByBrowser();
+  if (allowed) activate(); else enabled = false;
+  return {available:true,allowed,needsChoice:false};
+ },
+};
+
+mountPrivacySettings({analytics:analyticsSettings,marketing:marketingSettings()});
+addEventListener('pageshow', event => { if (event.persisted) location.reload(); });
