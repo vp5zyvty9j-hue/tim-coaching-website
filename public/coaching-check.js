@@ -29,6 +29,7 @@ let current=0, check=null, previous=null;
 const busy=()=>form.getAttribute('aria-busy')==='true';
 const back=byId('backStep'), next=byId('nextStep'), submit=form.querySelector('[type=submit]');
 const labels={Vorname:'Vorname',Nachname:'Nachname',email:'E-Mail',Telefon:'Telefon',sport:'Sportarten',Sporterfahrung:'Niveau',Ziel:'Ziel',Wettkampf:'Wettkampf',Trainingszeit:'Zeit pro Woche',Einheiten:'Einheiten pro Woche',Trainingsumfang:'Umfang','Funnel-Antworten':'Weitere Check-Angaben',Paket:'Paket',Start:'Start','Weitere Angaben':'Anmerkungen'};
+const packageLabel=value=>value==='Noch offen'?'Noch unsicher':value;
 function review(){
   const box=byId('reviewInquiry');
   box.replaceChildren();
@@ -41,11 +42,11 @@ function review(){
       const value=key==='sport'?selected(form,key).map(k=>sports[k]).join(', '):field(key).value.trim();
       if(!value)continue;
       const dt=document.createElement('dt'),dd=document.createElement('dd');
-      dt.textContent=labels[key]; dd.textContent=value;list.append(dt,dd);
+      dt.textContent=labels[key]; dd.textContent=key==='Paket'?packageLabel(value):value;list.append(dt,dd);
     }
     box.append(list);
   });
-  if(check)box.append('Ursprüngliche Empfehlung: '+check);
+  if(check)box.append('Ursprüngliche Empfehlung: '+packageLabel(check));
 }
 function showPart(i,focus=true){
   current=i;
