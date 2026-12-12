@@ -67,3 +67,19 @@ test('topic routes, aliases, query preservation, page privacy, and anchors',asyn
   const res=await get(name);assert.equal(res.status,308);assert.equal(res.headers.get('location'),'https://timschneider.ch/'+anchor);
  }
 });
+
+test('sport context survives a visit to package details without copying other query data',async()=>{
+ const {runInNewContext}=await import('node:vm');
+ const page=read('navigation.js');
+ function follow(path,href){
+  const link={href:'https://timschneider.ch'+href};
+  const stub={addEventListener(){},querySelectorAll(){return []},style:{}};
+  const document={body:{classList:{contains:()=>true}},querySelectorAll:()=>[link],querySelector:()=>stub,getElementById:()=>stub,addEventListener(){},documentElement:{}};
+  runInNewContext(page,{URL,URLSearchParams,location:new URL('https://timschneider.ch'+path),document,window:{matchMedia:()=>stub,addEventListener(){}}});
+  return link.href.replace('https://timschneider.ch','');
+ }
+ const details=follow('/schwimmcoaching?test=unrelated','/coaching-pakete#basic-plus');
+ assert.equal(details,'/coaching-pakete?sport=schwimmen#basic-plus');
+ assert.equal(follow(details,'/?paket=basic-plus#contact'),'/?paket=basic-plus&sport=schwimmen#contact');
+ assert.equal(follow('/coaching-pakete?sport=unknown','/#contact'),'/#contact');
+});
