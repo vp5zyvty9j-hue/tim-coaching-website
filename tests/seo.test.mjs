@@ -6,7 +6,8 @@ import sharp from 'sharp';
 import { securityHeaders } from '../worker/security-headers.mjs';
 
 const read = name => readFile(new URL('../' + name, import.meta.url), 'utf8');
-const names = ['index.html', 'erfolge.html', 'trainingsplaene.html', 'pace-rechner.html'];
+import {topics} from '../worker/topics.mjs';
+const names = [...topics.map(t=>t+'.html'),'index.html', 'erfolge.html', 'trainingsplaene.html', 'pace-rechner.html'];
 const pages = Object.fromEntries(await Promise.all(names.map(async name => [name, await read('public/' + name)])));
 const schemas = html => [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].flatMap(m => {
   const schema = JSON.parse(m[1]);
@@ -18,7 +19,7 @@ test('indexable pages expose consistent titles, canonicals, dates and CSP-author
   const sitemap = await read('public/sitemap.xml');
   const dates = JSON.parse(await read('scripts/seo-page-dates.json'));
   for (const [name, html] of Object.entries(pages)) {
-    const url = 'https://timschneider.ch/' + (name === 'index.html' ? '' : name);
+    const url = 'https://timschneider.ch/' + (name === 'index.html' ? '' : topics.includes(name.slice(0,-5)) ? name.slice(0,-5) : name);
     const title = decode(html.match(/<title>(.*?)<\/title>/)[1]);
     assert.match(html, /<html lang="de-CH">/);
     assert.equal((html.match(/<h1\b[^>]*>/g) || []).length, 1);
@@ -48,13 +49,21 @@ test('training-plan schema describes the five actual distance groups and visible
     assert.ok(html.includes(`id="${new URL(item.url).hash.slice(1)}"`));
     assert.ok(html.includes(`href="${new URL(item.url).hash}"`));
   }
+  const products=graph.filter(p=>p['@type']==='Product');
+  assert.equal(products.length,15);
+  for(const product of products){
+    assert.ok(html.includes('?plan='+product.sku+'"'));
+    assert.equal(product.offers.priceCurrency,'CHF');
+    assert.ok(html.includes('CHF '+product.offers.price+'<'));
+    assert.ok(!product.offers.availability);
+  }
   const breadcrumb = graph.find(s => s['@type'] === 'BreadcrumbList');
   assert.deepEqual(breadcrumb.itemListElement.map(i => i.name), ['Startseite', 'Trainingspläne']);
   const visibleBreadcrumb = html.match(/<nav class="breadcrumbs"[^>]*>([\s\S]*?)<\/nav>/)?.[1];
   assert.ok(visibleBreadcrumb);
   assert.match(visibleBreadcrumb, /href="\/">Startseite<\/a>/);
   assert.match(visibleBreadcrumb, /aria-current="page">Trainingspläne<\/span>/);
-  assert.doesNotMatch(JSON.stringify(graph), /"(?:Product|Offer|AggregateRating|Review|LocalBusiness|FAQPage)"/);
+  assert.doesNotMatch(JSON.stringify(graph), /"(?:AggregateRating|Review|LocalBusiness|FAQPage)"/);
 });
 
 test('hero delivery variants keep source dimensions, avoid lazy LCP images and reduce payload', async () => {

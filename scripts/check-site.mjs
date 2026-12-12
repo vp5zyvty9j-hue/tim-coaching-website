@@ -1,6 +1,7 @@
-import './prepare-images.mjs';
-import './check-seo.mjs';
-import './security-headers.mjs';
+import {topics} from '../worker/topics.mjs';
+await import('./prepare-images.mjs');
+await import('./check-seo.mjs');
+await import('./security-headers.mjs');
 import { readdir, readFile, access } from 'node:fs/promises';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -19,7 +20,8 @@ for (const file of await readdir(publicDir)) {
       if (!ids.has(raw.slice(1))) throw new Error(`${file}: missing anchor ${raw}`);
       continue;
     }
-    const path = decodeURIComponent(raw.split(/[?#]/)[0]).replace(/^\//, '') || 'index.html';
+    let path = decodeURIComponent(raw.split(/[?#]/)[0]).replace(/^\//, '') || 'index.html';
+    if (topics.includes(path)) path += '.html';
     await access(resolve(publicDir, path));
     const fragment = raw.split('#')[1];
     if (fragment && path.endsWith('.html')) {

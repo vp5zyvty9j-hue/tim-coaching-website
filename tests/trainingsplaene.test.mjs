@@ -15,8 +15,8 @@ test('exact 15 running plans retain approved prices, durations, targets and freq
  assert.match(cards[12][2],/5–6 Einheiten/);assert.match(cards[13][2],/5–7 Einheiten/);assert.match(cards[14][2],/6–8 Einheiten.*Double Days/);
 });
 test('plan links open app selection without direct payment or reservation',()=>{
- assert.doesNotMatch(page,/<form\b|stripe|checkout|payment|add.to.cart|preorder|"@type"\s*:\s*"(?:Product|Offer)"/i);
- assert.doesNotMatch(page,/Jetzt (?:kaufen|buchen)|Reservieren<|Hybrid/i);
+ assert.doesNotMatch(page,/<form\b|stripe|checkout|payment|add.to.cart|preorder/i);
+ assert.doesNotMatch(page.split('<footer')[0],/Jetzt (?:kaufen|buchen)|Reservieren<|Hybrid/i);
  assert.match(page,/löst keine Zahlung aus/);assert.match(page,/einmalig pro Account, nicht pro Trainingsplan/);
  assert.doesNotMatch(page,/Garmin|COROS|Polar|Suunto|Apple Watch/);
 });

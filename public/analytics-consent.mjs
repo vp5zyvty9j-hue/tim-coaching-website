@@ -2,13 +2,13 @@ const purposes = [
   {
     id: 'analytics',
     name: 'Statistik',
-    description: 'Hilft uns zu verstehen, welche Seiten und Angebote genutzt werden. Wir erfassen dabei keine Namen oder Formularinhalte.',
+    description: 'Zeigt mir, welche Seiten und Angebote genutzt werden. Dabei erfasse ich keine Namen oder Formularinhalte.',
     saveError: 'Die Statistik-Auswahl wurde nicht gespeichert.',
   },
   {
     id: 'marketing',
     name: 'Werbemessung',
-    description: 'Misst den Erfolg unserer Werbung mit Meta. Meta erhält dabei Verbindungsdaten und Cookie-Kennungen sowie bei Käufen Betrag und Währung.',
+    description: 'Misst den Erfolg meiner Werbung mit Meta. Meta erhält dabei Verbindungsdaten und Cookie-Kennungen sowie bei Käufen Betrag und Währung.',
     saveError: 'Die Werbe-Auswahl wurde nicht gespeichert. Die Werbemessung ist in diesem Browser ausgeschaltet.',
   },
 ];

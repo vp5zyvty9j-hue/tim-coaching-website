@@ -6,6 +6,8 @@ import { securityHeaders } from './security-headers.mjs';
 import { notFoundHtml } from './not-found.mjs';
 import { marketingRoute, marketingEnabled, bridgePolicy } from './marketing.mjs';
 
+import {topicPaths} from './topics.mjs';
+const legacy = new Map([['/home',''],['/kontakt','#contact'],['/ueber-mich','#about'],['/nutzen','#approach']]);
 const APP = 'https://app.timschneider.ch';
 const redirects = new Map([
   ['/konto', APP + '/verwaltung'],
@@ -18,6 +20,8 @@ function secure(response, request) {
   const headers = new Headers(response.headers);
   for (const [name, value] of Object.entries(securityHeaders)) headers.set(name, value);
   const requestPath=new URL(request.url).pathname;
+  if (/^\/(api|konto|coach|training|marketing)(\/|$)/.test(requestPath))
+    headers.set('X-Robots-Tag','noindex, nofollow');
   if(requestPath==='/marketing/bridge'){
     headers.set('Content-Security-Policy',bridgePolicy);
     headers.delete('X-Frame-Options');
@@ -54,7 +58,10 @@ export default {
     const canonical = new URL(url);
     if (!local) { canonical.protocol = 'https:'; canonical.host = 'timschneider.ch'; }
     const path = url.pathname.replace(/\/+$/, '') || '/';
-    if (path === '/index.html') canonical.pathname = '/';
+    const topic = path.replace(/\.html$/, '');
+    if (legacy.has(path)) { canonical.pathname='/'; canonical.hash=legacy.get(path); }
+    else if (topicPaths.has(topic)) canonical.pathname=topic;
+    else if (path === '/index.html') canonical.pathname = '/';
     else if (pages.has(path)) canonical.pathname = path + '.html';
     else if (pages.has(path.replace(/\.html$/, ''))) canonical.pathname = path;
     if (canonical.href !== url.href) return secure(Response.redirect(canonical.href, 308), request);
@@ -71,7 +78,7 @@ export default {
       return secure(new Response('Methode nicht erlaubt', { status: 405, headers: { Allow: 'GET, HEAD' } }), request);
     }
     if (redirects.has(path)) return secure(Response.redirect(redirects.get(path), 302), request);
-    if (path === '/' || pages.has(path)) url.pathname = path === '/' ? '/index.html' : path + '.html';
+    if (path === '/' || pages.has(path) || topicPaths.has(path)) url.pathname = path === '/' ? '/index.html' : path + '.html';
     const asset = await env.ASSETS.fetch(new Request(url, request));
     if (asset.status !== 404) {
       if(asset.status===200&&request.method==='GET'&&marketingEnabled(env)&&['/','/trainingsplaene.html'].includes(path)&&asset.headers.get('Content-Type')?.includes('text/html')){

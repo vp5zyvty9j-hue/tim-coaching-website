@@ -4,7 +4,7 @@
   const button = form.querySelector('button[type="submit"]');
   const originalLabel = button.innerHTML;
   let sending = false, attempt = null;
-  const allowed = ["Vorname", "email", "Paket", "Ziel", "Sporterfahrung", "Trainingszeit", "Start", "Weitere Angaben", "Ausdauersportart", "Trainingsumfang", "Ausdauerziel", "Trainingsplanung", "Krafterfahrung", "Ausstattung", "Kraftziel", "Essgewohnheiten", "Vorlieben", "Ernährungsalltag", "Coaching-Check", "Beste Übereinstimmung", "Gewähltes Funnel-Paket", "Funnel-Antworten"];
+  const allowed = ["Nachname","Telefon","Wettkampf","Einheiten","Vorname", "email", "Paket", "Ziel", "Sporterfahrung", "Trainingszeit", "Start", "Weitere Angaben", "Ausdauersportart", "Trainingsumfang", "Ausdauerziel", "Trainingsplanung", "Krafterfahrung", "Ausstattung", "Kraftziel", "Essgewohnheiten", "Vorlieben", "Ernährungsalltag", "Coaching-Check", "Beste Übereinstimmung", "Gewähltes Funnel-Paket", "Funnel-Antworten"];
   form.noValidate = true;
   const start = form.elements.namedItem('Start');
   function refreshStartDate() {
@@ -45,6 +45,7 @@
     }
     if (form.elements.namedItem('_honey').value) { failure(); return; }
     const payload = Object.fromEntries([...new FormData(form)].filter(([key]) => allowed.includes(key)));
+    payload['Formular']='Erstgespräch 2026';
     const content = JSON.stringify(payload);
     if (!attempt || attempt.content !== content) attempt = {content, id: crypto.randomUUID()};
     const controls = [...form.elements].map(field => [field, field.disabled]);
@@ -65,6 +66,8 @@
       });
       const result = await response.json();
       // Only a committed server-side inquiry is success; no public account/status details.
+      if (response.status===429) {show('Zu viele Anfragen. Bitte versuche es später erneut. Deine Angaben bleiben erhalten.', 'error');return;}
+      if (response.status===400) {show('Bitte prüfe deine Eingaben, insbesondere Name, E-Mail und Ziel.', 'error');return;}
       if (!response.ok || result.success !== true) throw new Error('Submission not confirmed');
       // Only a confirmed inquiry; never send form fields to advertising code.
       const confirmedId=attempt.id;

@@ -1,95 +1,190 @@
-import {questions,normalize,label,answerSummary,recommend,payload} from './coaching-logic.js';
-const dialog=document.getElementById('coachingCheckDialog');
-const content=document.getElementById('coachingCheckContent');
-const start=document.getElementById('startCoachingCheck');
-const form=document.getElementById('contactForm');
-const picker=document.getElementById('package');
-const context=document.getElementById('funnelContext');
-const fields=document.getElementById('funnelFields');
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let answers={},step=0,completed=false,selected='',attached=null,opened=false,autoValues={};
-function emit(event,detail={}){document.dispatchEvent(new CustomEvent('tim:coaching-check',{detail:{version:1,event,...detail}}));}
-function focusTitle(){dialog.scrollTop=0;content.querySelector('#checkDialogTitle')?.focus({preventScroll:true});}
-function title(text){return `<h2 id="checkDialogTitle" tabindex="-1">${text}</h2>`;}
-function renderQuestion(){
- const q=questions(answers)[step];emit('question_reached',{step:step+1,question:q.id});
- content.innerHTML=`<div class="cc-question"><div class="cc-step"><span id="cc-progress-label">${String(step+1).padStart(2,'0')} / ${questions(answers).length}</span><button type="button" class="cc-link" data-action="restart">Neu beginnen</button></div><progress max="${questions(answers).length}" value="${step+1}" aria-labelledby="cc-progress-label"></progress><p class="cc-eyebrow">${esc(q.kicker)}</p>${title(esc(q.title))}<p id="cc-help" class="cc-help">${esc(q.help)}</p><form id="cc-question-form"><fieldset aria-describedby="cc-help"><legend class="cc-sr-only">${esc(q.title)}</legend>${q.options.map(o=>`<label class="cc-option"><input type="radio" name="${q.id}" value="${o.value}" ${answers[q.id]===o.value?'checked':''} required><span>${esc(o.label)}</span></label>`).join('')}</fieldset><div class="cc-controls"><button class="cc-link" type="button" data-action="back">← Zurück</button><button class="cc-button" type="submit" ${answers[q.id]?'':'disabled'}>${step===questions(answers).length-1?'Ergebnis ansehen':'Weiter'} <span aria-hidden="true">→</span></button></div></form><p class="cc-small">Eine Antwort pro Frage. Deine Angaben bleiben beim Zurückgehen erhalten.</p></div>`;focusTitle();
+import {packages, sports, goals, levels, support, questions, recommend} from './coaching-logic.js';
+
+const byId=id=>document.getElementById(id);
+const form=byId('contactForm'), dialog=byId('coachingCheckDialog'), content=byId('coachingCheckContent');
+const times=['Kein Training','Unter 1 Stunde','1–3 Stunden','4–6 Stunden','7–10 Stunden','Mehr als 10 Stunden'];
+const params=new URLSearchParams(location.search);
+const sport=params.get('sport'), preselected=packages.find(p=>p.slug===params.get('paket'));
+const initial=Object.hasOwn(sports,sport)?[sport]:[];
+const field=name=>form.elements.namedItem(name);
+const choices=(name,items,multi=false)=>Object.entries(items).map(([key,label])=>
+  '<label><input type="'+(multi?'checkbox':'radio')+'" name="'+name+'" value="'+key+'"><span>'+label+'</span></label>').join('');
+const options=items=>'<option value="">Bitte auswählen</option>'+items.map(t=>'<option>'+t+'</option>').join('');
+const selected=(parent,name)=>[...parent.querySelectorAll('input:checked')].filter(el=>el.name===name).map(el=>el.value);
+function setSports(parent,values) {
+  for(const input of parent.querySelectorAll('input[name="sport"]')) input.checked=values.includes(input.value);
 }
-function renderResult(focus=true){
- const r=recommend(answers);if(!r.rows.some(p=>p.name===selected))selected=r.best||'';
- content.innerHTML=`<div class="cc-result"><p class="cc-eyebrow">DEIN COACHING-CHECK</p>${title('Diese Coachings<br><em>passen zu dir.</em>')}<p class="cc-help">Dein Ziel: ${esc(label(answers,'goal'))}. Dein Trainingsstand: ${esc(label(answers,'level'))}. ${answers.time==='none'?'Du möchtest Ernährungsbetreuung ohne Trainingsplan.':`Du planst ${esc(label(answers,'time'))} Training pro Woche ein.`}</p><div class="cc-packages">${r.rows.map(p=>`<article class="cc-package ${p.name==='Premium'?'cc-premium':''} ${p.name===r.best?'cc-best':''}" aria-label="${esc(p.name)}${p.name===r.best?' – Beste Übereinstimmung':''}"><p class="cc-badge">${p.name===r.best?'BESTE ÜBEREINSTIMMUNG':p.name==='Premium'?'UMFASSENDSTE BETREUUNG':'ALTERNATIVE'}</p><h3>${esc(p.name)}</h3><p class="cc-subtitle">${esc(p.subtitle)}</p><div class="intro-price-label">EINFÜHRUNGSPREIS</div><p class="cc-price"><strong>CHF ${p.price}</strong> <span>pro Monat</span></p><h4>${p.name===r.best?'Warum dieses Coaching zu dir passt':p.name==='Premium'?'Wenn du breiter betreut werden möchtest':'Was diese Alternative abdeckt'}</h4><p class="cc-reason">${esc(p.reason)}</p>${p.tradeoff?`<p class="cc-tradeoff">${esc(p.tradeoff)}</p>`:''}<ul>${p.features.map(f=>`<li>${esc(f)}</li>`).join('')}</ul><button type="button" class="cc-button cc-choose" data-choice="${esc(p.name)}" aria-pressed="${selected===p.name}">${selected===p.name?'Ausgewählt ✓':'Dieses Paket wählen →'}</button></article>`).join('')}</div>${r.notes.length?`<div class="cc-notes">${r.notes.map(n=>`<p>${esc(n)}</p>`).join('')}</div>`:''}<p class="cc-small">Die TIM COACHING App bündelt die Leistungen deines Pakets und den persönlichen Chat. WhatsApp bleibt ergänzend nach Absprache möglich, insbesondere am Anfang. „Umfassendste Betreuung“ bezeichnet die Kombination von Ausdauer, Kraft und Ernährung. Die vereinbarten Kontaktzeiten gelten für alle Pakete: ein wöchentlicher Check-in und eine gebündelte Fragerunde; Antwort innerhalb von zwei Werktagen.</p><div class="cc-result-action"><div><p class="cc-selection" aria-live="polite">Deine Auswahl: <strong>${esc(selected||'Im Erstgespräch klären')}</strong></p><button type="button" class="cc-button" data-action="contact">Unverbindliches Erstgespräch anfragen →</button></div><button type="button" class="cc-link" data-action="edit">Antworten bearbeiten</button></div><p class="cc-small">Deine Antworten werden in das Formular übernommen und erst mit deiner Anfrage versendet. Alle Preise pro Monat, keine Mindestlaufzeit über einen Monat.</p><details><summary>Deine Antworten ansehen</summary>${summary(answerSummary(answers))}</details></div>`;
- if(focus)focusTitle();
+function exclusive(event){
+  if(event.target.name!=='sport'||!event.target.checked)return;
+  for(const item of event.currentTarget.querySelectorAll('input[name="sport"]'))
+    if(item!==event.target && (event.target.value==='ohne'||item.value==='ohne')) item.checked=false;
 }
-function summary(items){return `<dl class="cc-summary">${items.map(a=>`<div><dt>${esc(a.question)}</dt><dd>${esc(a.answer)}</dd></div>`).join('')}</dl>`;}
-function close(reason='closed'){
- if(opened&&!completed)emit('funnel_abandoned',{step:step+1,reason});
- opened=false;dialog.close();start.focus({preventScroll:true});
+byId('inquirySports').innerHTML=choices('sport',sports,true);
+field('Sporterfahrung').innerHTML=options(levels);
+field('Trainingszeit').innerHTML=options(times);
+form.addEventListener('change',exclusive);
+content.addEventListener('change',exclusive);
+const parts=[...form.querySelectorAll('[data-part]')];
+let current=0, check=null, previous=null;
+const busy=()=>form.getAttribute('aria-busy')==='true';
+const back=byId('backStep'), next=byId('nextStep'), submit=form.querySelector('[type=submit]');
+const labels={Vorname:'Vorname',Nachname:'Nachname',email:'E-Mail',Telefon:'Telefon',sport:'Sportarten',Sporterfahrung:'Niveau',Ziel:'Ziel',Wettkampf:'Wettkampf',Trainingszeit:'Zeit pro Woche',Einheiten:'Einheiten pro Woche',Trainingsumfang:'Umfang','Funnel-Antworten':'Weitere Check-Angaben',Paket:'Paket',Start:'Start','Weitere Angaben':'Anmerkungen'};
+function review(){
+  const box=byId('reviewInquiry');
+  box.replaceChildren();
+  parts.slice(0,4).forEach((p,i)=>{
+    const edit=document.createElement('button');
+    edit.type='button';edit.className='cc-link';edit.textContent=p.querySelector('h3').textContent+' ändern';
+    edit.onclick=()=>showPart(i);box.append(edit);
+    const list=document.createElement('dl');
+    for(const key of new Set([...p.querySelectorAll('[name]')].map(el=>el.name))){
+      const value=key==='sport'?selected(form,key).map(k=>sports[k]).join(', '):field(key).value.trim();
+      if(!value)continue;
+      const dt=document.createElement('dt'),dd=document.createElement('dd');
+      dt.textContent=labels[key]; dd.textContent=value;list.append(dt,dd);
+    }
+    box.append(list);
+  });
+  if(check)box.append('Ursprüngliche Empfehlung: '+check);
 }
-function resetModel(){answers={};step=0;selected='';completed=false;}
-function fieldValue(name,value){const field=form.elements.namedItem(name);if(!field||!value)return;if(!field.value||field.value===autoValues[name]){field.value=value;autoValues[name]=value;}}
-function syncAttached(){
- if(!attached)return;
- attached.selected=picker.value||'Im Erstgespräch klären';
- const values={
-  'Coaching-Check':'Abgeschlossen',
-  'Beste Übereinstimmung':attached.recommended,
-  'Gewähltes Funnel-Paket':attached.selected,
-  'Funnel-Antworten':attached.answers.map(a=>`${a.question}: ${a.answer}`).join('\n'),
-  'Funnel-Daten':JSON.stringify(attached)
- };
- fields.replaceChildren();
- for(const [name,value] of Object.entries(values)){const input=document.createElement('input');input.type='hidden';input.name=name;input.value=value;fields.append(input);}
- context.hidden=false;
- context.innerHTML=`<p><strong>Coaching-Check übernommen</strong><br>Beste Übereinstimmung: ${esc(attached.recommended)} · Gewählt: ${esc(attached.selected)}</p><details><summary>Mitgesendete Antworten ansehen</summary>${summary(attached.answers)}</details><button type="button" class="cc-link" id="removeFunnelContext">Check-Angaben entfernen</button>`;
+function showPart(i,focus=true){
+  current=i;
+  parts.forEach((el,j)=>el.hidden=i!==j);
+  if(i===4)review();
+  byId('stepNumber').textContent=i===4?'Zusammenfassung':'Schritt '+(i+1)+' von 4';
+  form.querySelector('progress').value=i+1;
+  back.hidden=!i;next.hidden=i===4;submit.hidden=i!==4;
+  byId('formSuccess').classList.remove('show');
+  if(focus){
+    parts[i].querySelector('h3').focus({preventScroll:true});
+    form.scrollIntoView({block:'start'});
+  }
 }
-function clearAttached(clearAutofill=true){
- if(clearAutofill)document.dispatchEvent(new CustomEvent('tim:clear-funnel-autofill',{detail:{values:{...autoValues}}}));
- if(clearAutofill)for(const [name,value] of Object.entries(autoValues)){const field=form.elements.namedItem(name);if(field?.value===value)field.value='';}
- attached=null;autoValues={};fields.replaceChildren();context.replaceChildren();context.hidden=true;resetModel();
+function validate(i){
+  const first=parts[i].querySelector('input[name=sport]');
+  if(first)first.setCustomValidity(selected(form,'sport').length?'':'Bitte wähle mindestens eine Option.');
+  for(const el of parts[i].querySelectorAll('input,textarea,select')){
+    if(el.required && el.type!=='select-one')el.value=el.value.trim();
+    if(el.name==='Telefon')el.setCustomValidity(!el.value||/^[+()0-9 ./-]{6,32}$/.test(el.value)&&el.value.replace(/\D/g,'').length>=6?'':'Bitte überprüfe die Telefonnummer.');
+    if(el.name==='email')el.setCustomValidity(/^[a-z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-z0-9.-]+\.[a-z]{2,}$/i.test(el.value)?'':'Bitte gib eine vollständige E-Mail-Adresse ein.');
+    if(!el.validity.valid){if(i!==current)showPart(i);el.reportValidity();return false;}
+  }
+  return true;
+}
+next.onclick=()=>{if(validate(current))showPart(current+1);};
+back.onclick=()=>showPart(current-1);
+form.addEventListener('submit',e=>{
+  const reviewing=current===4;
+  if(!reviewing||![0,1,2,3].every(validate)){
+    e.preventDefault();e.stopImmediatePropagation();
+    if(!reviewing)next.click();
+  }
+},true);
+form.addEventListener('formdata',({formData:d})=>{
+  d.set('Ausdauersportart',selected(form,'sport').map(k=>sports[k]).join(', '));
+  if(check){
+    d.set('Coaching-Check','Abgeschlossen');
+    d.set('Beste Übereinstimmung',check);
+    d.set('Gewähltes Funnel-Paket',field('Paket').value);
+  }
+});
+for(const link of document.querySelectorAll('[data-package]')) link.addEventListener('click',()=>{
+  if(busy())return;
+  field('Paket').value=link.dataset.package;
+  showPart(0,false);
+});
+setSports(form, initial);
+if(preselected)field('Paket').value=preselected.name;
+showPart(0,false);next.disabled=false;
+
+const titles=['Welche Sportarten betreibst du?','Was möchtest du erreichen?','Wo stehst du heute?','Dein Training heute','Wie viel Zeit hast du?','Welche Betreuung möchtest du?'];
+let step=0, answers={sport:initial}, details={};
+function questionsHtml(){
+  return questions(answers.sport).map(([key,items])=>
+    '<fieldset><legend>'+sports[key]+'</legend><div class="form-row">'+items.map((label,i)=>{
+      const name=key+i;
+      const input=name==='triathlon1'?'<select name="'+name+'">'+options(['Sprintdistanz','Olympische Distanz','Mitteldistanz','Langdistanz','Noch offen'])+'</select>':'<input name="'+name+'" maxlength="80">';
+      return '<label>'+label+input+'</label>';
+    }).join('')+'</div></fieldset>').join('');
+}
+function render(){
+  const result=step===6;
+  const {plan,reason}=recommend(answers.care,answers.sport);
+  let body='';
+  if(result){
+    body='<p id="reason"></p>';
+    if(plan)body+='<h3>'+plan.name+' · CHF '+plan.price+' pro Monat</h3><ul>'+plan.features.map(x=>'<li>'+x+'</li>').join('')+'</ul>';
+    else body+='<p>Basic umfasst Ausdauer, Basic Plus ergänzt Kraft und Premium zusätzlich Ernährung. Kraftplan und Ernährung sind auch einzeln möglich.</p>';
+    body+='<a class="cc-link" target="_blank" rel="noopener" href="/coaching-pakete'+(plan?'#'+plan.slug:'')+'">Paketdetails ansehen</a>';
+  }else if(step===3)body='<p>Alle Angaben sind freiwillig. Lass unbekannte Werte einfach leer.</p>'+questionsHtml();
+  else if(step===4)body='<label>Pro Woche<select name="time">'+options(times)+'</select></label><label>Einheiten pro Woche (optional)<input name="count" type="number" min="0" max="40" inputmode="numeric"></label>';
+  else {
+    const [name,items,multi]=[
+      ['sport',sports,true],['goal',Object.fromEntries(goals.map(g=>[g,g])),true],['level',Object.fromEntries(levels.map(g=>[g,g]))],null,null,['care',support]
+    ][step];
+    body=(multi?'<p>Mehrfachauswahl möglich.</p>':'')+'<div class="choices">'+choices(name,items,multi)+'</div>';
+    if(step===1)body+='<label>Dein Ziel in eigenen Worten (optional)<input name="custom" maxlength="250"></label>';
+    if(step===5)body+='<p>Deine Antworten werden ins Formular übernommen. Erst wenn du die Anfrage dort absendest, erhalte ich sie.</p>';
+  }
+  content.innerHTML='<form class="cc-question contact-form"><div class="cc-step">'+(result?'Dein Ergebnis':'Schritt '+(step+1)+' von 6')+'<button type="button" class="cc-link" id="restart">Neu starten</button></div><progress max="6" value="'+Math.min(6,step+1)+'"></progress><h2 tabindex="-1" id="checkDialogTitle">'+(result?(plan?'Meine Empfehlung':'Lass uns das gemeinsam klären'):titles[step])+'</h2>'+body+'<p role="alert" id="checkError"></p><div class="actions"><button type="button" class="cc-link" id="prev">'+(step?'Zurück':'Schliessen')+'</button><button class="button button-accent" type="submit">'+(result?'Kostenloses Erstgespräch anfragen':step===5?'Empfehlung anzeigen':step===3?'Weiter oder überspringen':'Weiter')+'</button></div></form>';
+  const view=content.querySelector('form');
+  if(result)byId('reason').textContent=reason;
+  for(const el of view.elements){
+    if(!el.name)continue;
+    if(el.type==='checkbox')el.checked=answers[el.name]?.includes(el.value)||false;
+    else if(el.type==='radio')el.checked=answers[el.name]===el.value;
+    else el.value=(step===3?details:answers)[el.name]||'';
+  }
+  function save(){
+    const data=new FormData(view);
+    if(step===0)answers.sport=data.getAll('sport');
+    if(step===1){answers.goal=data.getAll('goal');answers.custom=data.get('custom').trim();}
+    if(step===2)answers.level=data.get('level');
+    if(step===3)details=Object.fromEntries(data);
+    if(step===4){answers.time=data.get('time');answers.count=data.get('count');}
+    if(step===5)answers.care=data.get('care');
+    return [answers.sport.length,answers.goal?.length||answers.custom,answers.level,true,answers.time,answers.care,true][step];
+  }
+  byId('prev').onclick=()=>{save();if(step){step--;render();}else dialog.close();};
+  byId('restart').onclick=()=>{clearCheck();render();};
+  view.onsubmit=e=>{
+    e.preventDefault();
+    if(busy())return;
+    if(!save()){byId('checkError').textContent='Bitte wähle eine Option aus.';return;}
+    if(result){dialog.close();showPart(0);return;}
+    if(++step===6)handoff();
+    render();
+  };
+  byId('checkDialogTitle').focus({preventScroll:true});dialog.scrollTop=0;
 }
 function handoff(){
- if(form.getAttribute('aria-busy')==='true')return;
- attached=payload(answers,selected);
- if(!selected&&!picker.querySelector('option[value="Noch offen"]')){const option=document.createElement('option');option.value='Noch offen';option.textContent='Im Erstgespräch klären';picker.append(option);}
- picker.value=selected||'Noch offen';picker.dispatchEvent(new Event('change',{bubbles:true}));
- fieldValue('Ziel',label(answers,'goal'));
- fieldValue('Sporterfahrung',label(answers,'level'));
- fieldValue('Trainingszeit',label(answers,'time'));
- fieldValue('Ausdauersportart',label(answers,'sport'));
- fieldValue('Ausdauerziel',label(answers,'race')||label(answers,'enduranceFocus'));
- fieldValue('Kraftziel',label(answers,'strengthGoal'));
- fieldValue('Ausstattung',label(answers,'equipment'));
- fieldValue('Essgewohnheiten',label(answers,'routine'));
- syncAttached();emit('consultation_opened',{recommended:attached.recommended,selected:attached.selected});
- close('contact');form.scrollIntoView({behavior:'auto',block:'start'});form.elements.namedItem('Vorname').focus({preventScroll:true});
+  const volume=[],other=['Betreuung: '+support[answers.care]];
+  for(const [key,items] of questions(answers.sport))items.forEach((label,i)=>{
+    const val=details[key+i]?.trim();
+    if(val)(/umfang|Radstunden/.test(label)?volume:other).push(label+': '+val);
+  });
+  const p=recommend(answers.care,answers.sport).plan;
+  check=p?.name||'Noch offen';
+  const values={Ziel:[...answers.goal,answers.custom].filter(Boolean).join(' · '),Sporterfahrung:answers.level,
+    Trainingszeit:answers.time,Einheiten:answers.count,Trainingsumfang:volume.join('\n'),'Funnel-Antworten':other.join('\n'),Paket:check};
+  if(!previous)previous={sport:selected(form,'sport'),values:Object.fromEntries(Object.keys(values).map(k=>[k,field(k).value]))};
+  setSports(form,answers.sport);
+  for(const [k,v] of Object.entries(values))field(k).value=v||previous.values[k];
+  byId('checkNotice').hidden=byId('extras').hidden=false;
+  showPart(0,false);
 }
-content.addEventListener('change',e=>{
- if(!e.target.closest('#cc-question-form'))return;
- answers=normalize({...answers,[questions(answers)[step].id]:e.target.value});selected='';completed=false;content.querySelector('button[type="submit"]').disabled=false;
-});
-content.addEventListener('submit',e=>{
- e.preventDefault();if(e.target.id!=='cc-question-form')return;
- if(!answers[questions(answers)[step].id])return;
- if(step<questions(answers).length-1){step++;renderQuestion();}else{completed=true;const r=recommend(answers);selected=r.best||'';emit('funnel_completed',{recommended:r.best});emit('package_recommended',{package:r.best});renderResult();}
-});
-content.addEventListener('click',e=>{
- const b=e.target.closest('button');if(!b)return;
- if(b.dataset.choice){selected=b.dataset.choice;emit('package_selected',{package:selected});renderResult(false);[...content.querySelectorAll('[data-choice]')].find(x=>x.dataset.choice===selected)?.focus({preventScroll:true});return;}
- switch(b.dataset.action){
- case 'back':if(step>0){step--;renderQuestion();}else close();break;
- case 'restart':resetModel();emit('funnel_started',{restart:true});renderQuestion();break;
- case 'edit':step=0;completed=false;renderQuestion();break;
- case 'contact':handoff();break;
- }
-});
+function clearCheck(reset=false){
+  if(previous&&!reset){
+    setSports(form,previous.sport);
+    for(const [k,v] of Object.entries(previous.values))field(k).value=v;
+  }
+  previous=check=null;step=0;answers={sport:[]};details={};
+  byId('checkNotice').hidden=byId('extras').hidden=true;
+  showPart(0,false);
+}
+byId('clearCheck').onclick=()=>{clearCheck();content.replaceChildren();};
+form.addEventListener('reset',()=>{clearCheck(true);content.replaceChildren();});
+const start=byId('startCoachingCheck');
 start.hidden=false;
-start.addEventListener('click',()=>{if(form.getAttribute('aria-busy')==='true')return;opened=true;dialog.showModal();emit('funnel_started',{resumed:Object.keys(answers).length>0});completed?renderResult():renderQuestion();});
-document.getElementById('closeCoachingCheck').addEventListener('click',()=>close());
-dialog.addEventListener('cancel',e=>{e.preventDefault();close('escape');});
-picker.addEventListener('change',()=>{if(attached){syncAttached();emit('package_selected',{package:picker.value});}});
-context.addEventListener('click',e=>{if(e.target.closest('#removeFunnelContext'))clearAttached();});
-form.addEventListener('submit',()=>{if(attached)syncAttached();},true);
-form.addEventListener('reset',()=>clearAttached(false));
-document.addEventListener('tim:contact-success',e=>{if(e.detail?.funnel)emit('request_submitted',{package:e.detail.package,recommended:e.detail.recommended});});
-window.addEventListener('pagehide',()=>{if(opened&&!completed)emit('funnel_abandoned',{step:step+1,reason:'pagehide'});});
-if('IntersectionObserver' in window){const observer=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){emit('funnel_viewed');observer.disconnect();}},{threshold:.25});observer.observe(document.getElementById('coaching-check'));}else emit('funnel_viewed');
+start.onclick=()=>{if(!busy()){dialog.showModal();render();}};
+byId('closeCoachingCheck').onclick=()=>dialog.close();

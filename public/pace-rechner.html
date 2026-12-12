@@ -8,21 +8,20 @@
   <link rel="canonical" href="https://timschneider.ch/pace-rechner.html">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="de_CH">
-  <meta property="og:site_name" content="Tim Schneider Coaching">
+  <meta property="og:site_name" content="TIM COACHING">
   <meta property="og:title" content="Pace-Rechner fürs Laufen: Tempo, Zeit &amp; Distanz | TIM COACHING">
   <meta property="og:description" content="Berechne Laufpace in min/km, Zielzeit, km/h und Zwischenzeiten für 5 km, 10 km, Halbmarathon, Marathon oder deine Strecke. Kostenlos und ohne Anmeldung.">
   <meta property="og:url" content="https://timschneider.ch/pace-rechner.html">
   <meta property="og:image" content="https://timschneider.ch/icon-512.png">
   <meta property="og:image:width" content="512">
   <meta property="og:image:height" content="512">
-  <meta property="og:image:alt" content="Tim Schneider Coaching – Logo">
+  <meta property="og:image:alt" content="TIM COACHING – Logo">
   <meta name="twitter:card" content="summary">
   <link rel="icon" href="https://timschneider.ch/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="96x96" href="https://timschneider.ch/favicon-96.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="stylesheet" href="/pace-rechner.css">
-  <script type="application/ld+json">
-{
+  <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@graph": [
     {
@@ -32,7 +31,7 @@
       "url": "https://timschneider.ch/pace-rechner.html",
       "description": "Berechne Laufpace in min/km, Zielzeit, km/h und Zwischenzeiten für 5 km, 10 km, Halbmarathon, Marathon oder deine Strecke. Kostenlos und ohne Anmeldung.",
       "inLanguage": "de-CH",
-      "dateModified": "2026-12-07",
+      "dateModified": "2026-12-12",
       "breadcrumb": {
         "@id": "https://timschneider.ch/pace-rechner.html#breadcrumb"
       },
@@ -74,8 +73,7 @@
       "description": "Berechne Laufpace in min/km, Zielzeit, km/h und Zwischenzeiten für 5 km, 10 km, Halbmarathon, Marathon oder deine Strecke. Kostenlos und ohne Anmeldung."
     }
   ]
-}
-  </script>
+}</script>
   <script type="module" src="/pace-rechner.mjs"></script>
   <link rel="stylesheet" href="/analytics-consent.css"><script type="module" src="/analytics.mjs"></script>
 </head>
@@ -120,7 +118,7 @@
               <label id="tc-pace-label" hidden>Zielpace (min/km)<input name="pace" value="5:00" inputmode="text" autocomplete="off" spellcheck="false"></label>
             </div>
             <p class="tc-error" role="alert" hidden></p>
-            <div class="tc-actions"><button class="tc-primary" type="submit">Berechnen <span aria-hidden="true">↗</span></button><button class="tc-text" type="button" id="tc-example">Beispiel laden</button></div>
+            <div class="tc-actions"><button class="tc-primary" type="submit">Berechnen <span aria-hidden="true"><svg aria-hidden="true" class="tc-glyph" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span></button><button class="tc-text" type="button" id="tc-example">Beispiel laden</button></div>
           </form>
         </div>
         <div class="tc-output">
@@ -141,7 +139,7 @@
                   <label class="tc-wide" id="tc-extra-label" hidden>Erfahrung für die Zieldistanz<select name="endurance"></select></label>
                 </div>
                 <p class="tc-error" role="alert" hidden></p>
-                <button class="tc-primary" type="submit">Planempfehlung prüfen ↗</button>
+                <button class="tc-primary" type="submit">Planempfehlung prüfen <svg aria-hidden="true" class="tc-glyph" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></button>
               </form>
             </details>
             <div class="tc-recommendation" id="tc-recommendation" aria-live="polite"></div>
@@ -161,10 +159,10 @@
               <label>Aktuelle Bestzeit<input name="time" value="50:00" autocomplete="off" spellcheck="false"><small>min:ss oder h:mm:ss</small></label>
             </div>
             <p class="tc-error" role="alert" hidden></p>
-            <button class="tc-primary" type="submit">Pace-Bereiche berechnen ↗</button>
+            <button class="tc-primary" type="submit">Pace-Bereiche berechnen <svg aria-hidden="true" class="tc-glyph" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></button>
           </form>
         </div>
-        <div class="tc-output"><div class="tc-result" id="tc-training-result" aria-live="polite"></div><button class="tc-text tc-use" data-use="training" type="button" hidden>Bestzeit für die Planwahl übernehmen ↗</button></div>
+        <div class="tc-output"><div class="tc-result" id="tc-training-result" aria-live="polite"></div><button class="tc-text tc-use" data-use="training" type="button" hidden>Bestzeit für die Planwahl übernehmen <svg aria-hidden="true" class="tc-glyph" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></button></div>
       </div>
     </section>
     <section class="tc-tool" id="tc-interval" role="tabpanel" aria-labelledby="tc-tab-interval" hidden>
@@ -178,7 +176,7 @@
               <label>Intervalllänge<select name="length"><option value="200">200 m</option><option value="400" selected>400 m</option><option value="600">600 m</option><option value="800">800 m</option><option value="1000">1’000 m</option><option value="1200">1’200 m</option><option value="1600">1’600 m</option></select></label>
             </div>
             <p class="tc-error" role="alert" hidden></p>
-            <button class="tc-primary" type="submit">Intervallzeiten berechnen ↗</button>
+            <button class="tc-primary" type="submit">Intervallzeiten berechnen <svg aria-hidden="true" class="tc-glyph" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></button>
           </form>
         </div>
         <div class="tc-output"><div class="tc-result" id="tc-interval-result" aria-live="polite"></div></div>
@@ -195,18 +193,18 @@
               <label>Aktuelle Bestzeit<input name="time" value="50:00" autocomplete="off" spellcheck="false"><small>min:ss oder h:mm:ss</small></label>
             </div>
             <p class="tc-error" role="alert" hidden></p>
-            <button class="tc-primary" type="submit">Wettkampfprognose berechnen ↗</button>
+            <button class="tc-primary" type="submit">Wettkampfprognose berechnen <svg aria-hidden="true" class="tc-glyph" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></button>
           </form>
         </div>
-        <div class="tc-output"><div class="tc-result" id="tc-prediction-result" aria-live="polite"></div><button class="tc-text tc-use" data-use="prediction" type="button" hidden>Bestzeit für die Planwahl übernehmen ↗</button></div>
+        <div class="tc-output"><div class="tc-result" id="tc-prediction-result" aria-live="polite"></div><button class="tc-text tc-use" data-use="prediction" type="button" hidden>Bestzeit für die Planwahl übernehmen <svg aria-hidden="true" class="tc-glyph" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></button></div>
       </div>
     </section>
     <section class="tc-guide" aria-labelledby="tc-method">
       <h2 id="tc-method">Pace berechnen, Training planen</h2>
       <details><summary>Wie berechne ich Pace, Zielzeit und Zwischenzeiten?</summary><p>Teile die Zeit in Sekunden durch die Distanz in Kilometern. Bei 50:00 über 10 km sind das 300 Sekunden pro Kilometer, also 5:00 min/km. Die Geschwindigkeit ist 3’600 geteilt durch die Pace in Sekunden. Kilometerzeiten entstehen aus der ungerundeten Pace, inklusive des letzten Teilkilometers. Halbmarathon und Marathon rechnen mit 21.0975 und 42.195 km.</p></details>
       <details><summary>Was bedeutet eine Intervallzeit von 2:00 auf 400 m?</summary><p>Bei 5:00 min/km dauern 400 m genau zwei Minuten. Auf dem Laufband entspricht das 12 km/h. Die Tabelle gibt die reine Laufzeit je Wiederholung an. Die Länge deiner Erholungspausen hängt von der Einheit ab.</p></details>
-      <details><summary>Woher kommen die Trainingspace-Bereiche?</summary><p>Ein Potenzmodell nach Riegel schätzt aus deiner Bestzeit das Tempo für unterschiedliche Belastungsdauern. Schwelle orientiert sich am Tempo für rund 45–60 Minuten, VO₂max am Tempo für 10–14 Minuten und aerobe Intervalle am Tempo für 12–20 Minuten. Diese Dauern sind Modellreferenzen für das Tempo, keine Vorgabe für die Länge einer Wiederholung.</p><p>Die Vorschau setzt Regeneration bei 67–76 %, Easy bei 76–86 % und Longrun bei 74–84 % des geschätzten Stundentempos an. Das sind Orientierungsbereiche des Rechners. Die Trainingskategorien orientieren sich an Jack Daniels. Die Anzeige ist auf fünf Sekunden pro Kilometer gerundet. Passe das Tempo bei Hügeln, Hitze oder Müdigkeit an dein Belastungsgefühl an.</p><p><a href="https://vdoto2.com/learn-more/training-definitions" target="_blank" rel="noopener noreferrer">Trainingsintensitäten nach Jack Daniels ↗</a></p></details>
-      <details><summary>Wie verlässlich ist die Wettkampfprognose?</summary><p>Das Modell rechnet Zeit₂ = Zeit₁ × (Distanz₂ ÷ Distanz₁)<sup>k</sup>. Bis Halbmarathon variiert k zwischen 1.06 und 1.08. Für Marathon ab einer 10-km-Referenz verwendet der Rechner vorsichtigere Modellwerte von 1.08–1.13. Die Spanne zeigt die Wirkung dieser Modellannahmen. Streckenprofil, aktueller Umfang, Aufbau und Verpflegung können das Ergebnis stärker verschieben. Auf 100 km und von 100 km auf kürzere Distanzen wird keine Zielzeit hochgerechnet.</p><p><a href="https://pubmed.ncbi.nlm.nih.gov/7235349/" target="_blank" rel="noopener noreferrer">Riegel, 1981 ↗</a> · <a href="https://link.springer.com/article/10.1186/s13102-016-0052-y" target="_blank" rel="noopener noreferrer">Vickers &amp; Vertosick, 2016 ↗</a></p></details>
+      <details><summary>Woher kommen die Trainingspace-Bereiche?</summary><p>Ein Potenzmodell nach Riegel schätzt aus deiner Bestzeit das Tempo für unterschiedliche Belastungsdauern. Schwelle orientiert sich am Tempo für rund 45–60 Minuten, VO₂max am Tempo für 10–14 Minuten und aerobe Intervalle am Tempo für 12–20 Minuten. Diese Dauern sind Modellreferenzen für das Tempo, keine Vorgabe für die Länge einer Wiederholung.</p><p>Die Vorschau setzt Regeneration bei 67–76 %, Easy bei 76–86 % und Longrun bei 74–84 % des geschätzten Stundentempos an. Das sind Orientierungsbereiche des Rechners. Die Trainingskategorien orientieren sich an Jack Daniels. Die Anzeige ist auf fünf Sekunden pro Kilometer gerundet. Passe das Tempo bei Hügeln, Hitze oder Müdigkeit an dein Belastungsgefühl an.</p><p><a href="https://vdoto2.com/learn-more/training-definitions" target="_blank" rel="noopener noreferrer">Trainingsintensitäten nach Jack Daniels <svg aria-hidden="true" class="tc-glyph" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></p></details>
+      <details><summary>Wie verlässlich ist die Wettkampfprognose?</summary><p>Das Modell rechnet Zeit₂ = Zeit₁ × (Distanz₂ ÷ Distanz₁)<sup>k</sup>. Bis Halbmarathon variiert k zwischen 1.06 und 1.08. Für Marathon ab einer 10-km-Referenz verwendet der Rechner vorsichtigere Modellwerte von 1.08–1.13. Die Spanne zeigt die Wirkung dieser Modellannahmen. Streckenprofil, aktueller Umfang, Aufbau und Verpflegung können das Ergebnis stärker verschieben. Auf 100 km und von 100 km auf kürzere Distanzen wird keine Zielzeit hochgerechnet.</p><p><a href="https://pubmed.ncbi.nlm.nih.gov/7235349/" target="_blank" rel="noopener noreferrer">Riegel, 1981 <svg aria-hidden="true" class="tc-glyph" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a> · <a href="https://link.springer.com/article/10.1186/s13102-016-0052-y" target="_blank" rel="noopener noreferrer">Vickers &amp; Vertosick, 2016 <svg aria-hidden="true" class="tc-glyph" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></p></details>
       <details><summary>Wie wird ein Trainingsplan ausgewählt?</summary><p>Der Rechner prüft Zieldistanz, Zielzeit, Bestzeit, Laufbasis, Wochenumfang und Zeit bis zum Lauf. Die Grenzen für Zeitsprünge und Wochenumfang sind bewusst vorsichtige Regeln des Rechners. Bei fehlender Eignung führt die Empfehlung zum 1:1 Coaching. Die Voraussetzungen und Preise stammen aus dem TIM COACHING Katalog. Kaufoptionen zeigt die App nach der Anmeldung.</p></details>
     </section>
     <section class="tc-reference" aria-labelledby="tc-reference-heading">
@@ -223,8 +221,8 @@
       </table>
     </section>
     <footer class="tc-topic-links" aria-label="Weiterführende Angebote">
-      <a href="/trainingsplaene.html">Alle Lauftrainingspläne ↗</a>
-      <a href="/#coaching">Individuelles 1:1 Coaching ↗</a>
+      <a href="/trainingsplaene.html">Alle Lauftrainingspläne <svg aria-hidden="true" class="tc-glyph" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+      <a href="/laufcoaching">Individuelles Laufcoaching <svg aria-hidden="true" class="tc-glyph" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
       <a href="/datenschutz.html">Datenschutz</a>
       <a href="/impressum.html">Impressum</a>
       <button type="button" class="privacy-settings-trigger" data-privacy-settings aria-haspopup="dialog" aria-controls="privacy-settings">Datenschutzeinstellungen</button>
