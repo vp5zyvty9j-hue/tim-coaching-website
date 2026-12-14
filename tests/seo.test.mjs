@@ -49,14 +49,8 @@ test('training-plan schema describes the five actual distance groups and visible
     assert.ok(html.includes(`id="${new URL(item.url).hash.slice(1)}"`));
     assert.ok(html.includes(`href="${new URL(item.url).hash}"`));
   }
-  const products=graph.filter(p=>p['@type']==='Product');
-  assert.equal(products.length,15);
-  for(const product of products){
-    assert.ok(html.includes('?plan='+product.sku+'"'));
-    assert.equal(product.offers.priceCurrency,'CHF');
-    assert.ok(html.includes('CHF '+product.offers.price+'<'));
-    assert.ok(!product.offers.availability);
-  }
+  // Google product rich results require a page focused on a single product.
+  assert.deepEqual(graph.map(node => node['@type']), ['CollectionPage', 'BreadcrumbList', 'ItemList']);
   const breadcrumb = graph.find(s => s['@type'] === 'BreadcrumbList');
   assert.deepEqual(breadcrumb.itemListElement.map(i => i.name), ['Startseite', 'Trainingspläne']);
   const visibleBreadcrumb = html.match(/<nav class="breadcrumbs"[^>]*>([\s\S]*?)<\/nav>/)?.[1];
