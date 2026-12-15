@@ -112,3 +112,6 @@ body {margin:0}
   #tim-laufrechner .tc-input,#tim-laufrechner .tc-output {padding:24px}
   #tim-laufrechner .tc-output {border-top:0;border-left:1px solid var(--tc-line)}
 }
+@media screen and (max-width:760px) {
+  #tim-laufrechner .tc-topic-links a {display:inline-flex;align-items:center;min-height:44px}
+}

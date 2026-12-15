@@ -152,3 +152,9 @@ body{font-family:Arial,Helvetica,sans-serif;font-size:16px}h1,h2,h3,.brand{font-
 .tc-glyph{display:inline-block;vertical-align:-.12em;flex-shrink:0}
 .plan-anchor{position:absolute;scroll-margin-top:96px}
 .footer-links{overflow-wrap:anywhere}
+@media screen and (max-width:760px){
+  /* The two inline separators between legal links need no space in a touch list. */
+  .footer-links{display:flex;flex-wrap:wrap;gap:0;font-size:0}
+  .footer-links a{display:flex;align-items:center;flex:0 0 50%;min-width:0;min-height:44px;padding:6px 4px 6px 0;font-size:.875rem}
+  .footer-social a,.footer-contact a{display:inline-flex;align-items:center;min-height:44px}
+}
